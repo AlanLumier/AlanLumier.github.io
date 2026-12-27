@@ -256,6 +256,7 @@
     .project-badge,
     .project-tech span,
     .social-icon,
+    .download-icon,
     .theme-toggle,
     .to-top {
       position: relative;
@@ -266,6 +267,7 @@
     .project-badge::before,
     .project-tech span::before,
     .social-icon::before,
+    .download-icon::before,
     .theme-toggle::before,
     .to-top::before {
       content: "";
@@ -1187,6 +1189,74 @@
       letter-spacing: 0.5px;
     }
 
+    /* 页脚里的课件下载入口 */
+    .download-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 460px;
+      margin: 0 auto 16px;
+      padding: 14px 18px;
+      text-align: left;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .download-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(140, 230, 244, 0.28);
+    }
+
+    .download-icon {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: var(--accent);
+    }
+
+    .download-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .download-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .download-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .download-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .download-arrow {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      color: var(--text-secondary);
+    }
+
+    .download-hint {
+      margin: 0 0 22px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+
     .to-top {
       position: fixed;
       right: 20px;
@@ -1722,6 +1792,29 @@
   </section>
 
   <footer class="footer" id="footer">
+    <a
+      class="download-card card-surface"
+      href="./assets/files/caogui-lunzhan.pptx"
+      download="曹刿论战.pptx"
+      type="application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    >
+      <span class="download-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 21h14" />
+        </svg>
+      </span>
+      <span class="download-text">
+        <span class="download-name">曹刿论战 · 课件下载</span>
+        <span class="download-meta">PPTX · 约 36 MB · 点击直接下载</span>
+      </span>
+      <svg class="download-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 17 17 7" />
+        <path d="M8 7h9v9" />
+      </svg>
+    </a>
+    <p class="download-hint">Linux / Windows / macOS 通用 · PowerPoint、WPS、LibreOffice 均可打开</p>
     <span class="footer-brand">AlanLumier</span>
   </footer>
 
